@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+/backend/config/local.php
+*.log
+*.sql.gz
+*.dump
+/database/backups/
+.DS_Store
