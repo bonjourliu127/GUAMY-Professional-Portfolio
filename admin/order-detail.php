@@ -435,7 +435,7 @@ try {
 
        $refundStmt = $pdo->prepare("
 
-           SELECT id, refund_amount, refund_reason, refunded_by, refunded_at, created_at
+           SELECT id, refund_amount, refund_reason, refunded_by, refunded_at
 
            FROM refund_records
 
@@ -2210,7 +2210,7 @@ td {
 
                                <tr>
 
-                                   <td><?= e($refundRecord['refunded_at'] ?? $refundRecord['created_at'] ?? '') ?></td>
+                                   <td><?= e($refundRecord['refunded_at'] ?? '') ?></td>
 
                                    <td class="price"><?= money($refundRecord['refund_amount']) ?></td>
 
