@@ -1,6 +1,5 @@
 -- GUAMY fresh install schema (MySQL 8.0+, InnoDB, utf8mb4).
-CREATE DATABASE IF NOT EXISTS GUAMY_DB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE GUAMY_DB;
+-- Create/select the target database before importing this file.
 
 CREATE TABLE IF NOT EXISTS customers (
   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

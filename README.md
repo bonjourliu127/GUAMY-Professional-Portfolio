@@ -2,7 +2,7 @@
 
 GUAMY 是以 PHP、PDO、MySQL、HTML、CSS 與 JavaScript 製作的女裝電商示範專案，涵蓋商品瀏覽、訪客／會員下單、會員訂單、管理後台、物流追蹤、退款紀錄、庫存異動與管理操作稽核。
 
-目前結帳方式為**貨到付款**。後台可記錄退款申請與人工退款結果，但尚未串接信用卡金流、物流商 API、電子發票或規格別 SKU 庫存；正式營運前需依商家需求串接並完成法規、資安及資料保護檢核。
+目前結帳方式為**貨到付款**，已支援商品規格別 SKU 與獨立庫存。後台可記錄退款申請與人工退款結果，但尚未串接信用卡金流、物流商 API 或電子發票；正式營運前需依商家需求串接並完成法規、資安及資料保護檢核。
 
 ## 需求
 
@@ -13,10 +13,10 @@ GUAMY 是以 PHP、PDO、MySQL、HTML、CSS 與 JavaScript 製作的女裝電商
 
 ## 全新安裝
 
-1. 建立資料庫與資料表：
+1. 先在 MAMP/phpMyAdmin 或主機控制台建立資料庫；共享主機也要建立專用資料庫使用者並授權給該資料庫。SQL 腳本不再寫死資料庫名稱，匯入前請先選取目標資料庫：
 
    ```sh
-   mysql -h 127.0.0.1 -P 8889 -u root -p < database/schema.sql
+   mysql -h 127.0.0.1 -P 8889 -u root -p GUAMY_DB < database/schema.sql
    ```
 
 2. 本機 MAMP 可複製 `backend/config/local.example.php` 為 `backend/config/local.php`，再填入資料庫帳號密碼；`local.php` 已排除於 Git。正式環境請設定 `APP_ENV=production` 及 `GUAMY_DB_HOST`、`GUAMY_DB_PORT`、`GUAMY_DB_NAME`、`GUAMY_DB_USER`、`GUAMY_DB_PASSWORD` 環境變數。正式環境需使用專用資料庫帳號，只授予此資料庫所需權限。`.env.example` 僅供參考，PHP 不會自動載入它。
@@ -31,7 +31,7 @@ GUAMY 是以 PHP、PDO、MySQL、HTML、CSS 與 JavaScript 製作的女裝電商
 
 4. 確認 `uploads/products/` 可由 PHP 寫入。正式主機上只開放必要的上傳目錄權限。
 
-5. 在瀏覽器開啟 `/GUAMY/portfolio.html` 查看作品說明，`/GUAMY/index.html` 體驗商店。
+5. 將專案放在網站的 `/GUAMY/` 路徑（例如 `public_html/GUAMY/`），再開啟 `/GUAMY/portfolio.html` 查看作品說明，或 `/GUAMY/index.html` 體驗商店。前台商品 API 與示範圖片路徑目前以 `/GUAMY/` 為基準。
 
 可選擇匯入 `database/demo_seed.sql` 建立示範商品與規格庫存：
 

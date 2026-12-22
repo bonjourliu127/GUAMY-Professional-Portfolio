@@ -1,5 +1,5 @@
--- Run once on an existing GUAMY_DB after taking a database backup.
-USE GUAMY_DB;
+-- Run once on the existing project database after taking a database backup.
+-- Select the target database before importing this file.
 
 CREATE TABLE IF NOT EXISTS admin_login_attempts (
   username VARCHAR(100) NOT NULL,

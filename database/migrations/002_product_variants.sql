@@ -1,5 +1,5 @@
--- Run once after 001_operational_ledgers.sql and after backing up GUAMY_DB.
-USE GUAMY_DB;
+-- Run once after 001_operational_ledgers.sql and after backing up the project database.
+-- Select the target database before importing this file.
 
 ALTER TABLE admin_users
   ADD COLUMN role VARCHAR(30) NOT NULL DEFAULT 'owner',

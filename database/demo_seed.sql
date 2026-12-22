@@ -1,5 +1,5 @@
 -- Optional anonymous demo catalog. Safe to run repeatedly; existing SKU rows are not overwritten.
-USE GUAMY_DB;
+-- Select the target database before importing this file.
 
 INSERT IGNORE INTO products
   (sku, product_name, category, description, price, image_url, stock, status, label, colors, sizes)
