@@ -4,8 +4,8 @@
 INSERT IGNORE INTO products
   (sku, product_name, category, description, price, image_url, stock, status, label, colors, sizes)
 VALUES
-  ('DEMO-GUAMY-DRESS', '酒紅緞面洋裝｜Demo', '洋裝', '匿名展示商品，用於體驗尺寸顏色 SKU 庫存。', 2680, '/GUAMY/uploads/products/oxblood-dress拷貝.png', 0, 'active', 'DEMO', JSON_ARRAY('酒紅', '黑色'), JSON_ARRAY('S', 'M')),
-  ('DEMO-GUAMY-BLOUSE', '絲質襯衫｜Demo', '上衣', '匿名展示商品，用於體驗一般商品庫存。', 1880, '/GUAMY/uploads/products/silk-blouse拷貝.png', 18, 'active', 'DEMO', JSON_ARRAY('米白', '奶茶'), JSON_ARRAY('S', 'M', 'L'));
+  ('DEMO-GUAMY-DRESS', '酒紅緞面洋裝｜Demo', '洋裝', '匿名展示商品，用於體驗尺寸顏色 SKU 庫存。', 2680, '/GUAMY/uploads/products/guamy-oxblood-satin-dress.png', 0, 'active', 'DEMO', JSON_ARRAY('酒紅', '黑色'), JSON_ARRAY('S', 'M')),
+  ('DEMO-GUAMY-BLOUSE', '絲質襯衫｜Demo', '上衣', '匿名展示商品，用於體驗一般商品庫存。', 1880, '/GUAMY/uploads/products/guamy-silk-blouse.png', 18, 'active', 'DEMO', JSON_ARRAY('米白', '奶茶'), JSON_ARRAY('S', 'M', 'L'));
 
 INSERT IGNORE INTO product_variants (product_id, sku, size, color, stock, price_override)
 SELECT p.id, v.sku, v.size, v.color, v.stock, NULL

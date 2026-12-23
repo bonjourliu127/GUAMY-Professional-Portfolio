@@ -48,9 +48,10 @@ mysql -h 127.0.0.1 -P 8889 -u root -p GUAMY_DB < database/demo_seed.sql
 ```sh
 mysql -h 127.0.0.1 -P 8889 -u root -p GUAMY_DB < database/migrations/001_operational_ledgers.sql
 mysql -h 127.0.0.1 -P 8889 -u root -p GUAMY_DB < database/migrations/002_product_variants.sql
+mysql -h 127.0.0.1 -P 8889 -u root -p GUAMY_DB < database/migrations/003_demo_catalog_image_paths.sql
 ```
 
-升級新增庫存異動、管理操作紀錄、規格 SKU 庫存及登入失敗鎖定，並以升級當下商品庫存建立期初紀錄。既有規格庫存歷史無法回溯。先在商品管理設定可選尺寸與顏色，再到「規格 SKU」按實際盤點數量建立每個 SKU；新增第一個規格後，該商品下單即改用 SKU 庫存，原商品總庫存不會自動分配。無規格商品則在「庫存管理」盤點。商品編輯頁不再直接修改既有庫存。
+升級新增庫存異動、管理操作紀錄、規格 SKU 庫存及登入失敗鎖定，並以升級當下商品庫存建立期初紀錄。第三支遷移只更新兩筆已知 Demo SKU 的圖片路徑，不改商品、價格或庫存。既有規格庫存歷史無法回溯。先在商品管理設定可選尺寸與顏色，再到「規格 SKU」按實際盤點數量建立每個 SKU；新增第一個規格後，該商品下單即改用 SKU 庫存，原商品總庫存不會自動分配。無規格商品則在「庫存管理」盤點。商品編輯頁不再直接修改既有庫存。
 
 ## 後台營運流程
 

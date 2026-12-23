@@ -1090,7 +1090,7 @@
                 <div class="section-heading">
                     <p class="eyebrow">SHOP THE COLLECTION</p>
                     <h2 class="serif">GUAMY Selection.</h2>
-                    <p>Discover nine pieces curated for modern elegance.</p>
+                    <p>Discover the GUAMY edit, curated for modern elegance.</p>
                 </div>
 
                 <div class="shop-toolbar">
@@ -1437,10 +1437,8 @@
 
 
         /* ======================================
-           02. 九款商品資料
+           02. 商品資料由資料庫 API 提供
         ====================================== */
-
-        // 02. 九款商品資料
 
         let products = [];
 
@@ -1482,6 +1480,26 @@
         let selectedSize = "M";
         let selectedColor = null;
         let currentFilter = "all";
+
+        const categoryAliases = {
+            dress: ["dress", "dresses", "洋裝", "連身裙"],
+            top: ["top", "tops", "上衣"],
+            bottom: [
+                "bottom", "bottoms", "下身", "下著", "褲裝", "裙裝",
+                "褲子", "短褲", "長褲", "裙子", "半身裙"
+            ],
+            outerwear: ["outerwear", "外套"]
+        };
+
+        function normalizeCategory(category) {
+            const value = String(category || "").trim().toLowerCase();
+
+            for (const [filter, aliases] of Object.entries(categoryAliases)) {
+                if (aliases.includes(value)) return filter;
+            }
+
+            return value;
+        }
 
         function saveCart() {
 
@@ -1623,7 +1641,7 @@
 
                 const matchesCategory =
                     currentFilter === "all" ||
-                    product.category === currentFilter;
+                    normalizeCategory(product.category) === currentFilter;
 
                 const matchesKeyword =
                     product.name.toLowerCase().includes(keyword);
@@ -1678,7 +1696,9 @@
 
                 const category = document.createElement("p");
                 category.className = "product-category";
-                category.textContent = product.category.toUpperCase();
+                const categoryLabel = String(product.category || "").trim();
+                category.textContent = categoryLabel.toUpperCase();
+                category.hidden = !categoryLabel;
 
                 const name = document.createElement("h3");
                 name.textContent = product.name;

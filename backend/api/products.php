@@ -29,6 +29,13 @@ try {
 
     $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+    // Keep seeded demo images on ASCII-only paths. Unicode filenames can be
+    // rejected by some shared-host setups, causing every card to use one fallback.
+    $demoImagePathOverrides = [
+        'DEMO-GUAMY-DRESS' => '/GUAMY/uploads/products/guamy-oxblood-satin-dress.png',
+        'DEMO-GUAMY-BLOUSE' => '/GUAMY/uploads/products/guamy-silk-blouse.png',
+    ];
+
     $variantStmt = $pdo->query("
         SELECT id, product_id, sku, size, color, stock, price_override
         FROM product_variants
@@ -48,6 +55,10 @@ try {
 
     // 將 JSON 欄位轉換成真正的陣列
     foreach ($products as &$product) {
+        if (isset($demoImagePathOverrides[$product['sku'] ?? ''])) {
+            $product['image_url'] = $demoImagePathOverrides[$product['sku']];
+        }
+
         $product['colors'] = json_decode(
             $product['colors'] ?? '[]',
             true

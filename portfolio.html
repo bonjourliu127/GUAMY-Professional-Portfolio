@@ -8,9 +8,19 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="GUAMY 精品女裝全端電商系統開發作品集，展示前台購物、會員、訂單、物流、退款及 PHP MySQL 後台管理。">
+<meta name="description" content="GUAMY 女裝電商全端作品案例：展示商品 API、購物車、PHP/PDO、MySQL、訂單與庫存管理，以及 InfinityFree 線上展示環境與功能驗證範圍。">
 
-<title>GUAMY | E-Commerce System Portfolio</title>
+<meta name="theme-color" content="#39101F">
+
+<meta property="og:type" content="website">
+
+<meta property="og:title" content="GUAMY Digital Boutique｜全端電商專案案例">
+
+<meta property="og:description" content="PHP、PDO、MySQL 女裝電商作品集，含線上展示、系統設計、功能範圍與驗證狀態。">
+
+<meta property="og:url" content="https://guamy-demo.freehosting.dev/GUAMY/portfolio.html">
+
+<title>GUAMY Digital Boutique｜全端電商專案作品</title>
 
 <style>
 
@@ -82,6 +92,20 @@ a {
 
     text-decoration: none;
 
+}
+
+.skip-link {
+    position: absolute;
+    top: -80px;
+    left: 16px;
+    z-index: 200;
+    padding: 10px 16px;
+    background: #fff;
+    color: var(--brand-primary);
+}
+
+.skip-link:focus {
+    top: 12px;
 }
 
 button, a {
@@ -1288,11 +1312,75 @@ footer strong {
 
 }
 
+.case-study {
+    background: #fff;
+}
+
+.case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.case-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.case-card h3 {
+    color: var(--brand-primary);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.case-card p,
+.case-card li {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.case-card ul {
+    padding-left: 20px;
+}
+
+.case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.case-meta span {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand-primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+}
+
+@media (max-width: 600px) {
+    .case-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .case-card {
+        padding: 22px 18px;
+    }
+}
+
 </style>
 
 </head>
 
 <body>
+
+<a class="skip-link" href="#main-content">跳至主要內容</a>
 
 <header>
 
@@ -1306,9 +1394,11 @@ footer strong {
 
         </a>
 
-        <nav class="nav-links">
+        <nav class="nav-links" aria-label="專案導覽">
 
             <a href="#about">專案介紹</a>
+
+            <a href="#case-study">專案案例</a>
 
             <a href="#features">系統功能</a>
 
@@ -1320,11 +1410,15 @@ footer strong {
 
             <a href="#technology">技術能力</a>
 
+            <a href="#delivery">驗證狀態</a>
+
         </nav>
 
     </div>
 
 </header>
+
+<main id="main-content">
 
 <!-- HERO -->
 
@@ -1346,13 +1440,13 @@ footer strong {
 
             <p class="hero-description">
 
-                精品女裝全端電商營運示範系統。
+                以 PHP、PDO 與 MySQL 建置的女裝品牌電商作品。
 
-                從品牌視覺設計、商品展示、會員管理、
+                專案涵蓋商品 API、購物車、結帳與訂單管理，
 
-                購物車、訂單處理，到物流追蹤與退款管理，
+                並整理庫存、規格 SKU、物流與退款的營運流程。
 
-                涵蓋商品、訂單、庫存、物流與退款紀錄。
+                線上展示環境部署於 InfinityFree。
 
             </p>
 
@@ -1370,31 +1464,37 @@ footer strong {
 
                 </a>
 
+                <a href="https://github.com/bonjourliu127/GUAMY-Professional-Portfolio" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+
+                    查看原始碼 ↗
+
+                </a>
+
             </div>
 
             <div class="hero-stats">
 
                 <div class="stat">
 
-                    <strong>FULL</strong>
+                    <strong>9</strong>
 
-                    <small>全端系統開發</small>
-
-                </div>
-
-                <div class="stat">
-
-                    <strong>PHP</strong>
-
-                    <small>後端技術</small>
+                    <small>線上展示商品</small>
 
                 </div>
 
                 <div class="stat">
 
-                    <strong>MySQL</strong>
+                    <strong>4</strong>
 
-                    <small>資料庫管理</small>
+                    <small>商品分類</small>
+
+                </div>
+
+                <div class="stat">
+
+                    <strong>COD</strong>
+
+                    <small>付款方式</small>
 
                 </div>
 
@@ -1416,7 +1516,7 @@ footer strong {
 
             <div class="eyebrow">ABOUT THE PROJECT</div>
 
-            <h2>從品牌設計到完整電商營運</h2>
+            <h2>以女裝品牌為題的全端電商作品</h2>
 
             <p>
 
@@ -1430,11 +1530,9 @@ footer strong {
 
             <p>
 
-                系統不僅提供商品展示與購物車，
+                前台透過 PHP API 讀取 MySQL 商品資料，支援分類、搜尋、排序、
 
-                也整合會員註冊、登入、訂單資料、
-
-                庫存管理、物流追蹤及退款管理。
+                尺寸顏色選擇和購物車；專案程式碼另包含會員、訂單與管理後台模組。
 
             </p>
 
@@ -1452,17 +1550,17 @@ footer strong {
 
         <div class="intro-panel">
 
-            <h3>PROJECT OVERVIEW</h3>
+            <h3>PROJECT SCOPE</h3>
 
             <ul>
 
-                <li>01　品牌形象與 UI 視覺設計</li>
+                <li>01　品牌形象與響應式前台</li>
 
                 <li>02　商品展示及分類系統</li>
 
                 <li>03　購物車及結帳流程</li>
 
-                <li>04　會員註冊與登入</li>
+                <li>04　訪客／會員訂單流程</li>
 
                 <li>05　訂單及商品明細管理</li>
 
@@ -1480,6 +1578,81 @@ footer strong {
 
 </section>
 
+<!-- CASE STUDY -->
+
+<section class="section case-study" id="case-study">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <div class="en">PROJECT CASE STUDY</div>
+
+            <h2>專案案例與工程決策</h2>
+
+            <p>以可維護的資料流程支援商品瀏覽與店家營運</p>
+
+        </div>
+
+        <div class="case-grid">
+
+            <article class="case-card">
+
+                <h3>角色與專案目標</h3>
+
+                <p>GUAMY Digital Boutique｜女裝品牌電商作品</p>
+
+                <p>負責品牌情境規劃與全端實作，將商品瀏覽、規格選擇、下單及店家管理整合成可操作的電商流程。</p>
+
+                <div class="case-meta">
+                    <span>角色：全端開發</span>
+                    <span>範圍：前台・API・資料庫</span>
+                    <span>展示：InfinityFree</span>
+                </div>
+
+            </article>
+
+            <article class="case-card">
+
+                <h3>資料設計與訂單一致性</h3>
+
+                <ul>
+                    <li>以 SKU 區分商品，商品規格可連結獨立尺寸、顏色與庫存。</li>
+                    <li>下單時由後端重新查價及檢查庫存，避免直接信任瀏覽器傳入金額。</li>
+                    <li>訂單、庫存扣減與異動紀錄以資料庫交易維持一致。</li>
+                    <li>以角色權限、CSRF token、登入失敗鎖定和操作紀錄保護管理流程。</li>
+                </ul>
+
+            </article>
+
+            <article class="case-card">
+
+                <h3>前台互動與資料流</h3>
+
+                <p>商品 API 回傳分類、價格、圖片、尺寸、顏色及規格庫存；前台將資料整理後呈現商品卡、規格選擇與購物車。訂單 API 重新驗證商品與購買數量，再寫入訂單及庫存帳本。</p>
+
+            </article>
+
+            <article class="case-card">
+
+                <h3>成果與目前邊界</h3>
+
+                <p>公開商店目前提供九款正式商品、四種分類，以及商品篩選、規格選擇、購物車和結帳欄位驗證。展示環境使用貨到付款，尚未串接信用卡金流、外部物流商或電子發票；物流及退款由後台人工登記，網站聯絡區是郵件連結而非留言收件匣。</p>
+
+            </article>
+
+        </div>
+
+        <div class="case-meta" aria-label="使用技術">
+            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+            <span>PHP</span><span>PDO</span><span>MySQL</span>
+            <span>Responsive UI</span><span>Role-based Access</span>
+        </div>
+
+    </div>
+
+</section>
+
 <!-- FEATURES -->
 
 <section class="section features" id="features">
@@ -1490,7 +1663,7 @@ footer strong {
 
             <div class="en">SYSTEM MODULES</div>
 
-            <h2>完整電商功能模組</h2>
+            <h2>系統功能模組</h2>
 
             <p>Consumer Experience & Store Management</p>
 
@@ -1593,7 +1766,7 @@ footer strong {
 
         </div>
 
-        <p class="feature-note">營運展示版目前使用貨到付款；退款及物流為後台人工登記，尚未串接外部金流或物流商 API。會員訂單需登入，後台功能需管理員權限。</p>
+        <p class="feature-note">此區列出專案程式碼涵蓋的模組。公開展示環境使用貨到付款；退款及物流為人工登記，後台頁面需管理員登入。前台聯絡區目前是郵件連結，沒有網站內建訊息收件匣。</p>
 
     </div>
 
@@ -1653,9 +1826,9 @@ footer strong {
 
                 <div class="flow-step">
 
-                    <strong>04　會員登入或註冊</strong>
+                    <strong>04　選擇訪客結帳或會員登入</strong>
 
-                    <small>建立或驗證會員資料</small>
+                    <small>訪客可下單；會員可登入查看個人訂單</small>
 
                 </div>
 
@@ -1837,9 +2010,9 @@ footer strong {
 
             <div class="arch-node">
 
-                <strong>MySQL｜GUAMY_DB</strong>
+                <strong>MySQL｜環境分離</strong>
 
-                <small>關聯式資料庫</small>
+                <small>本機與線上分開連線</small>
 
             </div>
 
@@ -1895,11 +2068,11 @@ footer strong {
 
         <div class="section-title">
 
-            <div class="en">DEVELOPMENT PROCESS</div>
+            <div class="en">ENGINEERING PROCESS</div>
 
-            <h2>GUAMY 開發與上線準備</h2>
+            <h2>工程實作重點</h2>
 
-            <p>目前實作流程與正式環境部署待辦</p>
+            <p>以資料模型、前後端整合與營運流程作為專案實作主軸</p>
 
         </div>
 
@@ -1907,7 +2080,7 @@ footer strong {
 
             <div class="sop-card">
 
-                <h3>✦ 專案開發階段</h3>
+                <h3>✦ 系統建置</h3>
 
                 <div class="sop-item">
 
@@ -1915,9 +2088,9 @@ footer strong {
 
                     <div>
 
-                        <strong>需求訪談與規劃</strong>
+                        <strong>商品與訂單資料模型</strong>
 
-                        <small>確認品牌定位、商品與功能需求</small>
+                        <small>建立商品、規格 SKU、庫存、訂單與物流資料表</small>
 
                     </div>
 
@@ -1929,9 +2102,9 @@ footer strong {
 
                     <div>
 
-                        <strong>UI / UX 設計</strong>
+                        <strong>品牌前台與響應式介面</strong>
 
-                        <small>定義品牌視覺、商品規格與購物流程</small>
+                        <small>設計導覽、商品分類、搜尋、排序與規格選擇</small>
 
                     </div>
 
@@ -1943,9 +2116,9 @@ footer strong {
 
                     <div>
 
-                        <strong>前端網頁開發</strong>
+                        <strong>前端 API 串接</strong>
 
-                        <small>HTML、CSS、JavaScript 與 RWD</small>
+                        <small>以 JavaScript 讀取 PHP 商品 API 並更新購物介面</small>
 
                     </div>
 
@@ -1957,9 +2130,9 @@ footer strong {
 
                     <div>
 
-                        <strong>後端及資料庫開發</strong>
+                        <strong>PHP 後端與資料庫交易</strong>
 
-                        <small>PHP、PDO、MySQL 與 API</small>
+                        <small>PDO prepared statements、訂單驗價與庫存異動帳本</small>
 
                     </div>
 
@@ -1969,7 +2142,7 @@ footer strong {
 
             <div class="sop-card">
 
-                <h3>✦ 測試與交付階段</h3>
+                <h3>✦ 驗證與交付</h3>
 
                 <div class="sop-item">
 
@@ -1977,9 +2150,9 @@ footer strong {
 
                     <div>
 
-                        <strong>前後端整合</strong>
+                        <strong>線上展示環境</strong>
 
-                        <small>API 串接與資料流測試</small>
+                        <small>InfinityFree PHP 網站連接線上 MySQL 商品資料</small>
 
                     </div>
 
@@ -1991,9 +2164,9 @@ footer strong {
 
                     <div>
 
-                        <strong>系統功能測試</strong>
+                        <strong>已檢查的前台流程</strong>
 
-                        <small>會員、訂單、付款、庫存及退款</small>
+                        <small>商品載入、分類、搜尋、排序、規格、購物車與必填欄位驗證</small>
 
                     </div>
 
@@ -2005,9 +2178,9 @@ footer strong {
 
                     <div>
 
-                        <strong>正式部署準備</strong>
+                        <strong>環境設定分離</strong>
 
-                        <small>HTTPS、環境變數、資料庫權限與備份</small>
+                        <small>MAMP 本機資料庫與 InfinityFree 線上資料庫分開管理</small>
 
                     </div>
 
@@ -2019,9 +2192,9 @@ footer strong {
 
                     <div>
 
-                        <strong>客戶教育訓練及驗收</strong>
+                        <strong>上線前待驗收項目</strong>
 
-                        <small>操作文件、帳號權限與維護交接</small>
+                        <small>真實下單、線上管理員收單及營運帳號仍需以授權帳號驗收</small>
 
                     </div>
 
@@ -2131,11 +2304,11 @@ footer strong {
 
         <div class="section-title">
 
-            <div class="en">PRODUCTION CHECKLIST</div>
+            <div class="en">DEMO VERIFICATION</div>
 
-            <h2>正式上線檢核清單</h2>
+            <h2>展示環境與驗證狀態</h2>
 
-            <p>部署正式環境前，仍需完成下列設定與驗收</p>
+            <p>清楚標示已確認的公開功能與尚未完成的營運驗收</p>
 
         </div>
 
@@ -2145,49 +2318,49 @@ footer strong {
 
                 <div class="delivery-item">
 
-                    <strong>01｜正式網站</strong>
+                    <strong>01｜線上商品資料</strong>
 
-                    <p>設定正式網域、HTTPS 與安全標頭。</p>
-
-                </div>
-
-                <div class="delivery-item">
-
-                    <strong>02｜後台管理</strong>
-
-                    <p>建立最小權限帳號，交付營運操作說明。</p>
+                    <p>InfinityFree 商店目前可載入九款正式商品與四種分類。</p>
 
                 </div>
 
                 <div class="delivery-item">
 
-                    <strong>03｜資料庫</strong>
+                    <strong>02｜商品互動</strong>
 
-                    <p>設定正式資料庫帳號、備份排程及還原演練。</p>
-
-                </div>
-
-                <div class="delivery-item">
-
-                    <strong>04｜功能驗收</strong>
-
-                    <p>驗收商品、會員、訂單、付款與售後流程。</p>
+                    <p>已確認分類篩選、搜尋、價格排序、規格選擇與購物車。</p>
 
                 </div>
 
                 <div class="delivery-item">
 
-                    <strong>05｜安全設定</strong>
+                    <strong>03｜結帳驗證</strong>
 
-                    <p>設定權限、密碼政策、監控及資料保護。</p>
+                    <p>空白必填資料會被阻止；沒有送出真實訂單。</p>
 
                 </div>
 
                 <div class="delivery-item">
 
-                    <strong>06｜後續維護</strong>
+                    <strong>04｜訂單追蹤</strong>
 
-                    <p>定義更新、除錯、事故回報與維護責任。</p>
+                    <p>追蹤頁可回應查詢；管理員實際登入與收單尚未驗收。</p>
+
+                </div>
+
+                <div class="delivery-item">
+
+                    <strong>05｜營運整合</strong>
+
+                    <p>目前是貨到付款；未串接金流、物流商 API 或電子發票。</p>
+
+                </div>
+
+                <div class="delivery-item">
+
+                    <strong>06｜聯絡與資料環境</strong>
+
+                    <p>聯絡區不是留言匣；MAMP 與線上 MySQL 為分開資料庫。</p>
 
                 </div>
 
@@ -2209,9 +2382,7 @@ footer strong {
 
     <p>
 
-        從品牌視覺、購物體驗到後台營運，
-
-        建構完整且可持續擴充的電商系統。
+        以品牌電商為情境，展示前後端整合、訂單資料與營運流程。
 
     </p>
 
@@ -2222,6 +2393,8 @@ footer strong {
     </a>
 
 </section>
+
+</main>
 
 <footer>
 
