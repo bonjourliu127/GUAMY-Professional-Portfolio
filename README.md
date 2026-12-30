@@ -75,6 +75,8 @@ mysql -h 127.0.0.1 -P 8889 -u root -p GUAMY_DB < database/migrations/003_demo_ca
 需啟用 PDO MySQL、cURL、Mbstring，並讓本機帳號具備建立及刪除測試資料庫的權限。
 測試會建立隨機命名的獨立資料庫，透過本機暫時伺服器驗證訂單、物流、付款狀態、退款及庫存，結束時清除測試資料庫。測試不支援正式環境。
 
+GitHub Actions 的 `PHP integration tests` 工作流程會在推送及建立或更新 Pull Request 時，使用獨立 MySQL 服務執行 PHP 語法檢查與整合測試。測試服務使用暫時性的測試帳密。
+
 ## 安全與部署
 
 - 管理員建立只允許 CLI；管理後台表單使用 CSRF Token，登入採每帳號與來源 IP 的失敗鎖定，資料庫操作使用 PDO 預備語句。

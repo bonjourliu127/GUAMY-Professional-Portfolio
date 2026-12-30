@@ -1,0 +1,46 @@
+name: PHP integration tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-test-only
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: guamy_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-test-only"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=15
+    env:
+      APP_ENV: local
+      GUAMY_DB_HOST: 127.0.0.1
+      GUAMY_DB_PORT: '3306'
+      GUAMY_DB_NAME: guamy_ci
+      GUAMY_DB_USER: root
+      GUAMY_DB_PASSWORD: ci-test-only
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, curl, mbstring
+          coverage: none
+      - name: Check PHP syntax
+        run: |
+          find account admin backend tests -name '*.php' -print0 | xargs -0 -n 1 php -l
+          php -l order-track.php
+      - name: Run isolated integration tests
+        run: php tests/integration.php
