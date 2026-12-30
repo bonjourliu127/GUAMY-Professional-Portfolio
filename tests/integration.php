@@ -121,7 +121,11 @@ try {
     checkResult($status >= 400 && (int)scalarTest('SELECT stock FROM product_variants WHERE id=?', [$variant]) === 4, 'Reject missing SKU without stock change');
     $bad = $order; $bad['items'][0]['quantity'] = 99;
     [$status,$body] = requestTest('/backend/api/orders.php', $bad, true);
-    checkResult($status >= 400 && (int)scalarTest('SELECT stock FROM product_variants WHERE id=?', [$variant]) === 4, 'Reject insufficient stock');
+    $stockError = json_decode($body, true);
+    checkResult($status === 409 && ($stockError['success'] ?? true) === false
+        && str_contains($stockError['message'] ?? '', '庫存不足'), 'Return actionable stock error');
+    checkResult((int)scalarTest('SELECT stock FROM product_variants WHERE id=?', [$variant]) === 4
+        && (int)scalarTest('SELECT COUNT(*) FROM orders') === 1, 'Reject insufficient stock without changes');
     $bad = $order;
     $bad['items'][] = ['productId'=>$product,'variantId'=>$variant,'quantity'=>99,'size'=>'M','color'=>'black'];
     [$status,$body] = requestTest('/backend/api/orders.php', $bad, true);

@@ -13,6 +13,8 @@ $loggedInCustomerId = isset($_SESSION['customer_id'])
     ? (int)$_SESSION['customer_id']
     : 0;
 
+final class OrderStockException extends RuntimeException {}
+
 // ======================================
 // 1. JSON 回應函式
 // ======================================
@@ -267,8 +269,8 @@ try {
 
         $availableStock = $variant ? (int)$variant['stock'] : (int)$product['stock'];
         if ($availableStock < $quantity) {
-            throw new Exception(
-                $product['product_name'] . ' 庫存不足'
+            throw new OrderStockException(
+                $product['product_name'] . ' 庫存不足，請調整數量或從購物車移除。'
             );
         }
 
@@ -676,6 +678,10 @@ $orderStmt = $pdo->prepare("
 
     if ($pdo->inTransaction()) {
         $pdo->rollBack();
+    }
+
+    if ($e instanceof OrderStockException) {
+        responseJSON(false, $e->getMessage(), [], 409);
     }
 
     error_log(
