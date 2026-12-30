@@ -52,11 +52,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $clientIp = mb_substr((string)($_SERVER['REMOTE_ADDR'] ?? 'unknown'), 0, 45, 'UTF-8');
             $attemptStmt = $pdo->prepare(
-                'SELECT locked_until FROM admin_login_attempts WHERE username = ? AND ip_address = ? LIMIT 1'
+                'SELECT locked_until > NOW() AS is_locked FROM admin_login_attempts WHERE username = ? AND ip_address = ? LIMIT 1'
             );
             $attemptStmt->execute([$username, $clientIp]);
-            $lockedUntil = $attemptStmt->fetchColumn();
-            if ($lockedUntil && strtotime((string)$lockedUntil) > time()) {
+            $isLocked = (int)$attemptStmt->fetchColumn() === 1;
+            if ($isLocked) {
                 throw new RuntimeException('登入暫時鎖定，請稍後再試。');
             }
 
