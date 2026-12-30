@@ -82,6 +82,7 @@ if (
     $allowedPaymentStatus = [
         'unpaid',
         'paid',
+        'partially_refunded',
         'refunded'
     ];
 
@@ -148,8 +149,8 @@ if (
             if (
                 $paymentStatus !== $currentPaymentStatus &&
                 (
-                    $paymentStatus === 'refunded' ||
-                    $currentPaymentStatus === 'refunded'
+                    in_array($paymentStatus, ['partially_refunded', 'refunded'], true) ||
+                    in_array($currentPaymentStatus, ['partially_refunded', 'refunded'], true)
                 )
             ) {
                 throw new Exception(
@@ -1183,8 +1184,11 @@ footer {
                         $isCancelled =
                             $order['order_status'] === 'cancelled';
 
-                        $isRefunded =
-                            $order['payment_status'] === 'refunded';
+                        $isRefunded = in_array(
+                            $order['payment_status'],
+                            ['partially_refunded', 'refunded'],
+                            true
+                        );
                         ?>
 
                         <tr>
@@ -1305,18 +1309,18 @@ footer {
 
                                 <?php if ($isRefunded): ?>
 
-                                    <!-- 已退款訂單唯讀，不允許從訂單列表修改 -->
+                                    <!-- 退款狀態由退款管理維護，列表僅顯示 -->
 
                                     <select disabled>
                                         <option selected>
-                                            已退款
+                                            <?= $order['payment_status'] === 'partially_refunded' ? '部分退款' : '已退款' ?>
                                         </option>
                                     </select>
 
                                     <input
                                         type="hidden"
                                         name="payment_status"
-                                        value="refunded"
+                                        value="<?= e($order['payment_status']) ?>"
                                         form="update-order-<?= $orderId ?>"
                                     >
 

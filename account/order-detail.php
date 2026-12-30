@@ -50,6 +50,13 @@ function statusText($status): string {
     return $map[strtolower((string)$status)] ?? (string)$status;
 }
 
+// 付款方式翻譯
+function paymentMethodText($method): string {
+    $map = ['cod' => '貨到付款'];
+    $value = trim((string)$method);
+    return $value === '' ? '未指定' : ($map[strtolower($value)] ?? $value);
+}
+
 // 6. 退款方式翻譯
 function refundMethodText($method): string {
     $map = [
@@ -179,6 +186,10 @@ $timeline = [
     ],
     'shipped' => [
         'label' => '商品已出貨',
+        'step' => 2
+    ],
+    'in_transit' => [
+        'label' => '配送中',
         'step' => 2
     ],
     'delivered' => [
@@ -1039,7 +1050,7 @@ h1 {
                 <span>付款方式</span>
 
                 <span>
-                    <?= e($order['payment_method'] ?: '未指定') ?>
+                    <?= e(paymentMethodText($order['payment_method'])) ?>
                 </span>
 
             </div>

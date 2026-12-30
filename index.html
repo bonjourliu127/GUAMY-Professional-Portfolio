@@ -452,9 +452,14 @@
             transition: var(--transition);
         }
 
-        .product-btn:hover {
+        .product-btn:hover:not(:disabled) {
             background: var(--brand-primary);
             color: white;
+        }
+
+        .product-btn:disabled {
+            opacity: .55;
+            cursor: not-allowed;
         }
 
         .no-results {
@@ -1529,9 +1534,11 @@
             const quantityInput = document.getElementById("productQty");
             const addButton = document.getElementById("addToCart");
             if (!selectedProduct.variants.length) {
-                addButton.disabled = false;
-                addButton.textContent = "加入購物車";
-                quantityInput.max = 10;
+                const unavailable = selectedProduct.hasVariants || Number(selectedProduct.stock) < 1;
+                addButton.disabled = unavailable;
+                addButton.textContent = unavailable ? "暫無可售規格或庫存" : "加入購物車";
+                quantityInput.max = unavailable ? 1 : Math.min(10, Number(selectedProduct.stock));
+                if (Number(quantityInput.value) > Number(quantityInput.max)) quantityInput.value = quantityInput.max;
                 return;
             }
             const variant = getSelectedVariant();
@@ -1605,6 +1612,7 @@
                     // colors / sizes 可能是 MySQL JSON 字串，也可能已經是陣列
                     colors: normalizeOptionList(product.colors),
                     sizes: normalizeOptionList(product.sizes),
+                    hasVariants: product.has_variants === true || (Array.isArray(product.variants) && product.variants.length > 0),
                     variants: Array.isArray(product.variants) ? product.variants : []
 
                 }));
@@ -1843,7 +1851,11 @@ colorList.forEach(color => {
 
                 const button = document.createElement("button");
                 button.className = "product-btn";
-                button.textContent = "SELECT OPTIONS";
+                const unavailable = product.hasVariants
+                    ? !product.variants.some(variant => Number(variant.stock) > 0)
+                    : Number(product.stock) < 1;
+                button.disabled = unavailable;
+                button.textContent = unavailable ? "暫無庫存" : "SELECT OPTIONS";
 
                 button.addEventListener("click", () => {
                     openProduct(product.id);
@@ -2181,6 +2193,12 @@ if (colorList.length > 0) {
 
                 if (!selectedProduct) return;
 
+                if ((selectedProduct.hasVariants && !selectedProduct.variants.length) ||
+                    (!selectedProduct.hasVariants && Number(selectedProduct.stock) < 1)) {
+                    alert("此商品目前沒有可售庫存。");
+                    return;
+                }
+
                 if (!selectedColor) {
                     alert("請先選擇商品顏色。");
                     return;
@@ -2200,7 +2218,8 @@ if (colorList.length > 0) {
                     !Number.isInteger(quantity) ||
                     quantity < 1 ||
                     quantity > 10 ||
-                    (selectedVariant && quantity > Number(selectedVariant.stock))
+                    (selectedVariant && quantity > Number(selectedVariant.stock)) ||
+                    (!selectedProduct.hasVariants && quantity > Number(selectedProduct.stock))
                 ) {
 
                     alert("請輸入 1 至 10 的整數數量。");

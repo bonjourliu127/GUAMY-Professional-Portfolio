@@ -22,6 +22,28 @@ function e($value): string {
     );
 }
 
+// 訂單列表顯示的中文名稱
+function orderListLabel($value, array $labels): string {
+    $value = trim((string)$value);
+    return $value === '' ? '未指定' : ($labels[strtolower($value)] ?? $value);
+}
+
+$orderStatusLabels = [
+    'pending' => '待處理',
+    'processing' => '處理中',
+    'shipped' => '已出貨',
+    'completed' => '已完成',
+    'cancelled' => '已取消',
+];
+$paymentStatusLabels = [
+    'unpaid' => '尚未付款',
+    'paid' => '已付款',
+    'partially_refunded' => '部分退款',
+    'refunded' => '已退款',
+];
+$paymentMethodLabels = ['cod' => '貨到付款'];
+$shippingMethodLabels = ['home' => '宅配', 'store' => '門市自取'];
+
 $orders = [];
 $orderItems = [];
 $error = null;
@@ -508,7 +530,7 @@ h1 {
                     </div>
 
                     <div class="status">
-                        <?= e($order['order_status']) ?>
+                        <?= e(orderListLabel($order['order_status'], $orderStatusLabels)) ?>
                     </div>
 
                 </div>
@@ -584,7 +606,7 @@ h1 {
                         <span>付款狀態</span>
 
                         <span>
-                            <?= e($order['payment_status']) ?>
+                            <?= e(orderListLabel($order['payment_status'], $paymentStatusLabels)) ?>
                         </span>
 
                     </div>
@@ -594,7 +616,7 @@ h1 {
                         <span>付款方式</span>
 
                         <span>
-                            <?= e($order['payment_method'] ?: '未指定') ?>
+                            <?= e(orderListLabel($order['payment_method'], $paymentMethodLabels)) ?>
                         </span>
 
                     </div>
@@ -604,7 +626,7 @@ h1 {
                         <span>配送方式</span>
 
                         <span>
-                            <?= e($order['shipping_method'] ?: '未指定') ?>
+                            <?= e(orderListLabel($order['shipping_method'], $shippingMethodLabels)) ?>
                         </span>
 
                     </div>

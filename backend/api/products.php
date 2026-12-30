@@ -37,13 +37,18 @@ try {
     ];
 
     $variantStmt = $pdo->query("
-        SELECT id, product_id, sku, size, color, stock, price_override
+        SELECT id, product_id, sku, size, color, stock, price_override, status
         FROM product_variants
-        WHERE status = 'active'
         ORDER BY product_id, size, color
     ");
     $variantsByProduct = [];
+    $variantManagedProducts = [];
     foreach ($variantStmt->fetchAll(PDO::FETCH_ASSOC) as $variant) {
+        $variantManagedProducts[(int)$variant['product_id']] = true;
+        if ($variant['status'] !== 'active') {
+            continue;
+        }
+        unset($variant['status']);
         $variant['id'] = (int)$variant['id'];
         $variant['product_id'] = (int)$variant['product_id'];
         $variant['stock'] = (int)$variant['stock'];
@@ -71,6 +76,7 @@ try {
 
         $product['price'] = (float) $product['price'];
         $product['stock'] = (int) $product['stock'];
+        $product['has_variants'] = isset($variantManagedProducts[(int)$product['id']]);
         $product['variants'] = $variantsByProduct[(int)$product['id']] ?? [];
     }
 

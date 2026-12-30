@@ -200,12 +200,6 @@ try {
             );
         }
 
-        if ($size === '' || $color === '') {
-            throw new Exception(
-                '請選擇商品尺寸及顏色'
-            );
-        }
-
         $variantId = filter_var($item['variantId'] ?? $item['variant_id'] ?? null, FILTER_VALIDATE_INT);
         if ($variantId === false || $variantId === null) {
             $variantId = 0;
@@ -240,11 +234,12 @@ try {
         }
 
         $variant = null;
-        $activeVariantCountStmt = $pdo->prepare(
-            "SELECT COUNT(*) FROM product_variants WHERE product_id = ? AND status = 'active'"
+        // Any SKU history keeps the product under variant stock management.
+        $variantCountStmt = $pdo->prepare(
+            "SELECT COUNT(*) FROM product_variants WHERE product_id = ?"
         );
-        $activeVariantCountStmt->execute([$productId]);
-        $hasVariants = (int)$activeVariantCountStmt->fetchColumn() > 0;
+        $variantCountStmt->execute([$productId]);
+        $hasVariants = (int)$variantCountStmt->fetchColumn() > 0;
 
         if ($hasVariants && $variantId < 1) {
             throw new Exception('此商品已啟用規格庫存，請重新選擇商品規格。');
@@ -294,7 +289,7 @@ try {
             );
         }
 
-        $validSize = false;
+        $validSize = $variant !== null || (count($sizes) === 0 && $size === '');
 
         foreach ($sizes as $availableSize) {
 
@@ -348,7 +343,7 @@ try {
             );
         }
 
-        $validColor = false;
+        $validColor = $variant !== null || (count($colors) === 0 && $color === '');
 
         foreach ($colors as $availableColor) {
 

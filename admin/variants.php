@@ -64,14 +64,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 recordAdminActivity($pdo, 'variant.update', 'variant', $variantId, ['sku' => $sku, 'from_stock' => $oldStock, 'to_stock' => (int)$stock]);
                 $success = '商品規格已更新。';
             } else {
-                $existingVariants = $pdo->prepare("SELECT COUNT(*) FROM product_variants WHERE product_id = ? AND status = 'active'");
+                $existingVariants = $pdo->prepare("SELECT COUNT(*) FROM product_variants WHERE product_id = ?");
                 $existingVariants->execute([$productId]);
-                $isFirstActiveVariant = (int)$existingVariants->fetchColumn() === 0;
+                $isFirstVariant = (int)$existingVariants->fetchColumn() === 0;
                 $save = $pdo->prepare('INSERT INTO product_variants (product_id, sku, size, color, stock, price_override) VALUES (?, ?, ?, ?, ?, ?)');
                 $save->execute([$productId, $sku, $size, $color, $stock, $priceOverride]);
                 $newId = (int)$pdo->lastInsertId();
                 if ((int)$stock > 0) recordInventoryMovement($pdo, $productId, (int)$stock, 'opening', 'variant', $newId, (string)($_SESSION['admin_username'] ?? 'admin'), $newId, 'Initial SKU stock');
-                if ($isFirstActiveVariant && (int)$product['stock'] > 0) {
+                if ($isFirstVariant && (int)$product['stock'] > 0) {
                     $legacyStock = (int)$product['stock'];
                     $clearLegacy = $pdo->prepare('UPDATE products SET stock = 0 WHERE id = ?');
                     $clearLegacy->execute([$productId]);
