@@ -42,7 +42,7 @@ String money(double price) {
     RegExp(r'\B(?=(\d{3})+(?!\d))'),
     (_) => ',',
   );
-  return 'NT\$ ' + whole + (parts.length > 1 ? '.${parts.last}' : '');
+  return 'NT\$ $whole${parts.length > 1 ? '.${parts.last}' : ''}';
 }
 
 class ProductImage extends StatelessWidget {
@@ -59,14 +59,14 @@ class ProductImage extends StatelessWidget {
       return Image.asset(
         source,
         fit: fit,
-        errorBuilder: (_, __, ___) => placeholder(),
+        errorBuilder: (_, _, _) => placeholder(),
       );
     }
     if (source.startsWith('http://') || source.startsWith('https://')) {
       return Image.network(
         source,
         fit: fit,
-        errorBuilder: (_, __, ___) => placeholder(),
+        errorBuilder: (_, _, _) => placeholder(),
       );
     }
     return placeholder();
@@ -271,7 +271,7 @@ class _StorePageState extends State<StorePage> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             scrollDirection: Axis.horizontal,
             itemCount: categories.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (_, i) => ChoiceChip(
               label: Text(categories[i]),
               selected: category == categories[i],
@@ -470,10 +470,10 @@ class _StorePageState extends State<StorePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Divider(),
-                Text('商品小計  ' + money(subtotal)),
-                Text('運費  ' + money(shipping)),
+                Text('商品小計  ${money(subtotal)}'),
+                Text('運費  ${money(shipping)}'),
                 Text(
-                  '合計  ' + money(subtotal + shipping),
+                  '合計  ${money(subtotal + shipping)}',
                   style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,

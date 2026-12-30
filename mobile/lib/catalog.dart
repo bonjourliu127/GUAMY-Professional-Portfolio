@@ -27,8 +27,9 @@ List<String> _options(dynamic value, bool colors) {
     if (raw is! String) continue;
     final label = raw.trim();
     if (label.isEmpty ||
-        (colors && RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(label)))
+        (colors && RegExp(r'^#[0-9a-fA-F]{6}$').hasMatch(label))) {
       continue;
+    }
     if (!result.contains(label)) result.add(label);
   }
   return result;
@@ -101,13 +102,15 @@ class CatalogService {
       final response = await request.close().timeout(
         const Duration(seconds: 12),
       );
-      if (response.statusCode != 200)
+      if (response.statusCode != 200) {
         throw const FormatException('API response');
+      }
       final json = jsonDecode(
         await utf8.decoder.bind(response).join(),
       ) as Map<String, dynamic>;
-      if (json['success'] != true || json['data'] is! List)
+      if (json['success'] != true || json['data'] is! List) {
         throw const FormatException('Catalog data');
+      }
       return (json['data'] as List)
           .whereType<Map<String, dynamic>>()
           .map((item) => Product.fromJson(item, base))

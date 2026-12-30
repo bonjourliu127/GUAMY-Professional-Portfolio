@@ -127,17 +127,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
         uncertain = false;
       });
     } on OrderRejected catch (e) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           error = e.message;
           uncertain = false;
         });
+      }
     } catch (_) {
-      if (mounted)
+      if (mounted) {
         setState(() {
           uncertain = true;
           error = '無法確認訂單是否成立。請先查詢訂單，再決定是否重送。';
         });
+      }
     } finally {
       if (mounted) setState(() => submitting = false);
     }
