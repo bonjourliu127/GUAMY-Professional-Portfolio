@@ -1,4 +1,3 @@
-
 <?php
 // Local credentials come from ignored local.php; production must provide environment variables.
 $appEnvironment = getenv('APP_ENV') ?: 'local';
