@@ -84,6 +84,25 @@ try {
         }
         return $m[1];
     }
+    // Verify the lock starts on the fifth failed login, using a separate account and session.
+    $pdo->prepare("INSERT INTO admin_users (username,password_hash,role) VALUES (?,?,'owner')")
+        ->execute(['lock-test', password_hash($passwordTest, PASSWORD_DEFAULT)]);
+    $originalCookie = $cookie;
+    $cookie = "$temp/lock-test.cookies";
+    [, $loginHtml] = requestTest('/admin/login.php');
+    $lockToken = tokenTest($loginHtml);
+    $lockLogin = ['csrf_token'=>$lockToken, 'username'=>'lock-test', 'password'=>'incorrect-test-password'];
+    for ($attempt = 1; $attempt <= 5; $attempt++) {
+        requestTest('/admin/login.php', $lockLogin);
+        $locked = (int)scalarTest("SELECT locked_until IS NOT NULL AND locked_until > NOW() FROM admin_login_attempts WHERE username='lock-test'");
+        checkResult($locked === ($attempt === 5 ? 1 : 0), "Login lock threshold attempt $attempt");
+    }
+    [$status,$body] = requestTest('/admin/login.php', array_merge($lockLogin, ['password'=>$passwordTest]));
+    checkResult($status === 200 && str_contains($body, '登入暫時鎖定'), 'Correct password blocked while locked');
+    $pdo->exec("UPDATE admin_login_attempts SET locked_until=DATE_SUB(NOW(),INTERVAL 1 SECOND), window_started=DATE_SUB(NOW(),INTERVAL 16 MINUTE) WHERE username='lock-test'");
+    [$status] = requestTest('/admin/login.php', array_merge($lockLogin, ['password'=>$passwordTest]));
+    checkResult($status === 302 && (int)scalarTest("SELECT COUNT(*) FROM admin_login_attempts WHERE username='lock-test'") === 0, 'Expired lock clears on successful login');
+    $cookie = $originalCookie;
     [$status,$body] = requestTest('/backend/api/products.php');
     $catalog = json_decode($body, true);
     checkResult($status === 200 && ($catalog['data'][0]['has_variants'] ?? false), 'Catalog SKU');

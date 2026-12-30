@@ -97,11 +97,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     INSERT INTO admin_login_attempts (username, ip_address, failed_attempts, window_started)
                     VALUES (?, ?, 1, NOW())
                     ON DUPLICATE KEY UPDATE
-                      failed_attempts = IF(window_started < DATE_SUB(NOW(), INTERVAL 15 MINUTE), 1, failed_attempts + 1),
                       locked_until = IF(
                         IF(window_started < DATE_SUB(NOW(), INTERVAL 15 MINUTE), 1, failed_attempts + 1) >= 5,
                         DATE_ADD(NOW(), INTERVAL 15 MINUTE), NULL
                       ),
+                      failed_attempts = IF(window_started < DATE_SUB(NOW(), INTERVAL 15 MINUTE), 1, failed_attempts + 1),
                       window_started = IF(window_started < DATE_SUB(NOW(), INTERVAL 15 MINUTE), NOW(), window_started)
                 ");
                 $recordFailure->execute([$username, $clientIp]);
