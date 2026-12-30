@@ -161,6 +161,25 @@ try {
     requestTest('/admin/orders.php', $cancel); requestTest('/admin/orders.php', $cancel);
     checkResult(scalarTest('SELECT order_status FROM orders WHERE id=?', [$cancelId]) === 'cancelled'
         && (int)scalarTest('SELECT stock FROM product_variants WHERE id=?', [$variant]) === 5, 'Cancellation restores stock once');
+    // Also exercise the product-level inventory used by the current hosted catalog.
+    $pdo->exec("INSERT INTO products (sku,product_name,price,stock,sizes,colors)
+        VALUES ('TEST-BASE','Test base stock',500,3,'[]','[]')");
+    $baseProduct = (int)$pdo->lastInsertId();
+    $baseOrder = $order;
+    $baseOrder['items'] = [['productId'=>$baseProduct,'quantity'=>1,'price'=>1]];
+    [$status,$body] = requestTest('/backend/api/orders.php', $baseOrder, true);
+    $baseResult = json_decode($body, true);
+    checkResult($status === 201 && ($baseResult['success'] ?? false), 'Create product-level stock order');
+    $baseId = (int)$baseResult['data']['order_id'];
+    checkResult((float)$baseResult['data']['subtotal'] === 500.0
+        && (float)$baseResult['data']['shipping_fee'] === 100.0
+        && (float)$baseResult['data']['total_amount'] === 600.0, 'Server price and shipping fee');
+    checkResult((int)scalarTest('SELECT stock FROM products WHERE id=?', [$baseProduct]) === 2, 'Product stock deducted');
+    requestTest('/admin/orders.php', ['admin_update_order'=>1,'csrf_token'=>$token,'order_id'=>$baseId,
+        'order_status'=>'cancelled','payment_status'=>'unpaid']);
+    checkResult((int)scalarTest('SELECT stock FROM products WHERE id=?', [$baseProduct]) === 3
+        && scalarTest('SELECT order_status FROM orders WHERE id=?', [$baseId]) === 'cancelled',
+        'Product stock restored on cancellation');
     echo "All $checks integration checks passed.\n";
 } finally {
     if (is_resource($server)) { proc_terminate($server); proc_close($server); }
