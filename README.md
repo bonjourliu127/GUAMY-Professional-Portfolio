@@ -77,6 +77,8 @@ mysql -h 127.0.0.1 -P 8889 -u root -p GUAMY_DB < database/migrations/003_demo_ca
 
 GitHub Actions 的 `PHP integration tests` 工作流程會在推送及建立或更新 Pull Request 時，使用獨立 MySQL 服務執行 PHP 語法檢查與整合測試。測試服務使用暫時性的測試帳密。
 
+`Flutter checks` 工作流程會安裝指定版本的 Flutter，依鎖定檔安裝套件，並執行手機版靜態分析與單元測試。
+
 ## 安全與部署
 
 - 管理員建立只允許 CLI；管理後台表單使用 CSRF Token，登入採每帳號與來源 IP 的失敗鎖定，資料庫操作使用 PDO 預備語句。
