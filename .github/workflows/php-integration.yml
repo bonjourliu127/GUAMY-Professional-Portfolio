@@ -43,4 +43,7 @@ jobs:
           find account admin backend tests -name '*.php' -print0 | xargs -0 -n 1 php -l
           php -l order-track.php
       - name: Run isolated integration tests
-        run: php tests/integration.php
+        shell: bash
+        run: |
+          php tests/integration.php | tee "$RUNNER_TEMP/guamy-integration.log"
+          grep -Eq '^All [1-9][0-9]* integration checks passed\.$' "$RUNNER_TEMP/guamy-integration.log"
